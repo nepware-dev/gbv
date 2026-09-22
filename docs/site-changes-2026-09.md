@@ -22,6 +22,25 @@ Then run the verification checks below against https://gbvaor.net. To roll
 back, restore the DB dump taken before the deploy and revert the template
 commit.
 
+## Staging instance (gbv-aor-p01, user `staging`)
+
+Deployed 2026-09-22 with all 12 items applied, for UNFPA review before prod.
+
+- Path `/home/staging/gbv`, run as user `staging` (`sudo -i`, then `su - staging`).
+- Own compose project `staging` (`docker-compose.yml` in that dir, not tracked):
+  `app` (php-fpm), `nginx` on host port 8080, `db` (MySQL 8, volume
+  `staging-mysql-data`, database `gbv_staging`). No Solr, so search errors.
+  Production containers, network and `/home/gbv` are untouched.
+- Data: production DB dump and media copied on 2026-09-22.
+- Access: port 8080 is closed in the cloud firewall. Use a tunnel:
+  `ssh -L 8080:127.0.0.1:8080 <user>@gbv-aor-p01.unfpa.org` then open
+  http://localhost:8080.
+- `MAPBOX_ACCESS_TOKEN` in `/home/staging/gbv/.env` is empty; copy it from
+  the production `.env` if the map is needed on staging.
+- Re-deploy: update the code in `/home/staging/gbv`, then
+  `docker compose run --rm --no-deps app composer install --no-dev`,
+  `docker compose up -d --build`, run any new scripts, `drush cr`.
+
 ## Items
 
 ### 01. Home: remove "Reports & Events" section
