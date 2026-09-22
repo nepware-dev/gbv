@@ -32,9 +32,19 @@ Deployed 2026-09-22 with all 12 items applied, for UNFPA review before prod.
   `staging-mysql-data`, database `gbv_staging`). No Solr, so search errors.
   Production containers, network and `/home/gbv` are untouched.
 - Data: production DB dump and media copied on 2026-09-22.
-- Access: port 8080 is closed in the cloud firewall. Use a tunnel:
-  `ssh -L 8080:127.0.0.1:8080 <user>@gbv-aor-p01.unfpa.org` then open
-  http://localhost:8080.
+- Access: https://gbv.staging.nepware.io (Cloudflare-proxied A record to the
+  VM 34.91.140.250; HTTPS terminates at Cloudflare, origin is HTTP only).
+  Routing: a vhost `gbv-staging.conf` inside the production nginx container
+  proxies that hostname to the staging nginx on host port 8080
+  (`172.19.0.1:8080`). The file lives at `/home/staging/proxy/gbv-staging.conf`
+  and was applied at runtime, so it disappears if the production nginx
+  container is recreated. Re-apply with
+  `docker cp /home/staging/proxy/gbv-staging.conf nginx:/etc/nginx/conf.d/ && docker exec nginx nginx -s reload`,
+  or make it permanent by mounting it in `docker-compose.prod.yml`.
+  The staging nginx uses `/home/staging/nginx-internal.conf` (copy of
+  `docker/nginx/default.conf` plus `fastcgi_param HTTPS` from
+  `X-Forwarded-Proto`). Port 8080 itself is closed in the cloud firewall;
+  fallback is `ssh -L 8080:127.0.0.1:8080` and http://localhost:8080.
 - `MAPBOX_ACCESS_TOKEN` in `/home/staging/gbv/.env` is empty; copy it from
   the production `.env` if the map is needed on staging.
 - Re-deploy: update the code in `/home/staging/gbv`, then
