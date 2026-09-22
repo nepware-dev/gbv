@@ -32,19 +32,21 @@ Deployed 2026-09-22 with all 12 items applied, for UNFPA review before prod.
   `staging-mysql-data`, database `gbv_staging`). No Solr, so search errors.
   Production containers, network and `/home/gbv` are untouched.
 - Data: production DB dump and media copied on 2026-09-22.
-- Access: https://gbv.staging.nepware.io or gbv-staging.nepware.io (Cloudflare-proxied A record to the
-  VM 34.91.140.250; HTTPS terminates at Cloudflare, origin is HTTP only).
-  Routing: a vhost `gbv-staging.conf` inside the production nginx container
-  proxies that hostname to the staging nginx on host port 8080
-  (`172.19.0.1:8080`). The file lives at `/home/staging/proxy/gbv-staging.conf`
-  and was applied at runtime, so it disappears if the production nginx
-  container is recreated. Re-apply with
-  `docker cp /home/staging/proxy/gbv-staging.conf nginx:/etc/nginx/conf.d/ && docker exec nginx nginx -s reload`,
-  or make it permanent by mounting it in `docker-compose.prod.yml`.
+- Access: https://gbv-staging.nepware.io through a Cloudflare Tunnel. The VM
+  accepts inbound 80/443 only from Google's load balancer ranges, so no DNS
+  A record can reach it; `cloudflared` runs as a service in the staging
+  compose (profile `tunnel`, token in `.env` as `TUNNEL_TOKEN`) and connects
+  outbound to Cloudflare, which serves HTTPS with the `*.nepware.io` cert.
+  Tunnel public hostname: `gbv-staging.nepware.io` -> `http://nginx:80`.
+  Start/stop: `docker compose --profile tunnel up -d cloudflared`.
+  Note `gbv.staging.nepware.io` (two levels deep) cannot get a free
+  Cloudflare certificate; use the single-level name.
   The staging nginx uses `/home/staging/nginx-internal.conf` (copy of
   `docker/nginx/default.conf` plus `fastcgi_param HTTPS` from
-  `X-Forwarded-Proto`). Port 8080 itself is closed in the cloud firewall;
-  fallback is `ssh -L 8080:127.0.0.1:8080` and http://localhost:8080.
+  `X-Forwarded-Proto`, which cloudflared sets). Fallback without the tunnel:
+  `ssh -L 8080:127.0.0.1:8080` and http://localhost:8080.
+  Production nginx was left untouched (a temporary vhost tried on
+  2026-09-22 was removed the same day).
 - `MAPBOX_ACCESS_TOKEN` in `/home/staging/gbv/.env` is empty; copy it from
   the production `.env` if the map is needed on staging.
 - Re-deploy: update the code in `/home/staging/gbv`, then
