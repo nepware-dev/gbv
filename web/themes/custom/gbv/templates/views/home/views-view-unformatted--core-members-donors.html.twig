@@ -20,11 +20,6 @@
   <h3>{{ title }}</h3>
 {% endif %}
 <div{{ content_attributes.addClass('partner-inner-block') }}>
-    <div class="donor-tab">
-      <a href="javascript:void(0)" onclick="togglePartner('core')" class="tab-text active" id="core-text"> Core Members</a>
-      <span class="divider"> </span>
-      <a href="javascript:void(0)" class="tab-text" onclick="togglePartner('donor')" id="donor-text"> Donors </a>
-    </div>
     <div class="row partner-items-wrapper col-md-8 offset-md-2">
       {% for row in rows %}
           {% set entity = row.content['#row']._entity %}
@@ -40,21 +35,3 @@
       {% endfor %}
     </div>
 </div>
-<script>
-  function togglePartner(showType){
-    if (document.querySelector('.donor-tab a.active') !== null) {
-      document.querySelector('.donor-tab a.active').classList.remove('active');
-      document.getElementById((showType==='core')?'core-text':'donor-text').className += " active";
-    }
-    let hideType = (showType==='core')?'donor':'core';
-    let showPartners = document.getElementsByClassName("type-"+showType);
-    let hidePartners = document.getElementsByClassName("type-"+hideType);
-    [].forEach.call(showPartners, function(partner) {
-      partner.style.display = "flex";
-    });
-    [].forEach.call(hidePartners, function(partner) {
-      partner.style.display = "none";
-    });
-  }
-  togglePartner('core');
-</script>

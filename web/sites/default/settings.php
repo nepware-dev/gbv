@@ -734,6 +734,9 @@ $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
  * @see https://www.drupal.org/docs/installing-drupal/trusted-host-settings
  */
 $settings['trusted_host_patterns'] = [
+  '^localhost$',
+  '^127\.0\.0\.1$',
+  '^67\.207\.91\.93$',
   '^gbvaor\.net$',
   '^.+\.gbvaor\.net$',
   '^gbvaor-dev\.myunfpa\.org$',
