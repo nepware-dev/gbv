@@ -32,7 +32,7 @@ Deployed 2026-09-22 with all 12 items applied, for UNFPA review before prod.
   `staging-mysql-data`, database `gbv_staging`). No Solr, so search errors.
   Production containers, network and `/home/gbv` are untouched.
 - Data: production DB dump and media copied on 2026-09-22.
-- Access: https://gbv.staging.nepware.io (Cloudflare-proxied A record to the
+- Access: https://gbv.staging.nepware.io or gbv-staging.nepware.io (Cloudflare-proxied A record to the
   VM 34.91.140.250; HTTPS terminates at Cloudflare, origin is HTTP only).
   Routing: a vhost `gbv-staging.conf` inside the production nginx container
   proxies that hostname to the staging nginx on host port 8080

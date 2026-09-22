@@ -737,6 +737,7 @@ $settings['trusted_host_patterns'] = [
   '^localhost$',
   '^127\.0\.0\.1$',
   '^gbv\.staging\.nepware\.io$',
+  '^gbv-staging\.nepware\.io$',
   '^gbvaor\.net$',
   '^.+\.gbvaor\.net$',
   '^gbvaor-dev\.myunfpa\.org$',
