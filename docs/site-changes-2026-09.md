@@ -38,7 +38,8 @@ Deployed 2026-09-22 with all 12 items applied, for UNFPA review before prod.
 - `MAPBOX_ACCESS_TOKEN` in `/home/staging/gbv/.env` is empty; copy it from
   the production `.env` if the map is needed on staging.
 - Re-deploy: update the code in `/home/staging/gbv`, then
-  `docker compose run --rm --no-deps app composer install --no-dev`,
+  `docker compose run --rm --no-deps --entrypoint sh app -c "composer install --no-interaction --no-dev"`
+  (the image entrypoint only starts php-fpm, so plain `run app composer ...` hangs),
   `docker compose up -d --build`, run any new scripts, `drush cr`.
 
 ## Items
