@@ -736,7 +736,7 @@ $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
 $settings['trusted_host_patterns'] = [
   '^localhost$',
   '^127\.0\.0\.1$',
-  '^67\.207\.91\.93$',
+  '^gbv\.staging\.nepware\.io$',
   '^gbvaor\.net$',
   '^.+\.gbvaor\.net$',
   '^gbvaor-dev\.myunfpa\.org$',
