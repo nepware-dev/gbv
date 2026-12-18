@@ -21,4 +21,8 @@ gbvmap:
     theme:
       assets/css/module.css: {}
   dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/once
     - gbv_map/mapbox

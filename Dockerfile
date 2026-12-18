@@ -1,4 +1,4 @@
-FROM php:8.3-fpm-alpine3.20
+FROM php:8.3.38-fpm-alpine3.24
 MAINTAINER bishaltimilsina@gmail.com
 
 RUN apk add --no-cache --virtual .build-deps \
