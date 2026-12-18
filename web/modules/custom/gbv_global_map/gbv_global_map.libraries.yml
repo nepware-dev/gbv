@@ -30,6 +30,11 @@ gbvregionalmap:
   css:
     theme:
       assets/css/module-regional.css: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/once
 
 gbvcountrymap:
   version: 1.0.4
@@ -38,3 +43,8 @@ gbvcountrymap:
   css:
     theme:
       assets/css/module-country.css: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/once
